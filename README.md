@@ -30,3 +30,10 @@ Optional environment variables:
 
 The Vite development server in `../frontend` proxies `/api` requests to this
 backend when both are running locally.
+
+## Render environment
+
+Render provides `PORT` automatically. If the frontend is deployed on a
+different origin, set `FRONTEND_ORIGIN` in the Render service environment to
+that exact frontend URL. `.env.example` lists the optional settings;
+do not commit real credentials or RPC keys.
