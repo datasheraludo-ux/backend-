@@ -3,8 +3,8 @@ import { isAddress, formatEther, formatGwei } from 'viem';
 import { bscTestnet } from 'viem/chains';
 import { createPublicClient, fallback, http } from 'viem';
 
-const port = Number(process.env.BACKEND_PORT || 3001);
-const host = process.env.BACKEND_HOST || '127.0.0.1';
+const port = Number(process.env.PORT || process.env.BACKEND_PORT || 3001);
+const host = process.env.BACKEND_HOST || '0.0.0.0';
 const allowedOrigins = new Set(
   (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173')
     .split(',')
@@ -102,5 +102,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Backend API listening at http://${host}:${port}`);
+  console.log(`Backend API listening on ${host}:${port}`);
 });
